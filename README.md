@@ -10,7 +10,8 @@ and manages accounts.
 
 | Layer | Repository | What it holds |
 |---|---|---|
-| Agent | `noemeo-photo` | LangGraph agents (scoring, comparison, keywords, conversational workspace) behind a local FastAPI server and a Lightroom plugin; research studies on public benchmarks (AVA, ArtBench) |
+| Agents | `noemeo-photo-agents` | The LangGraph agents and their prompts (scoring, comparison and version judging, keywords, the conversational workspace agent), local image measurement, a stateless operation handler with a prompt-free operation contract, the photo-critique Skill, and the ground-truth set with its evaluation scripts; run by the desktop app locally and by photo-api's operation Lambda, published as wheels |
+| Desktop app | `noemeo-photo` | Noemeo Workspace, the photographer's local app: a FastAPI server that drives the agents and chooses how model calls travel, local SQLite sessions and agent checkpoints, the Lightroom Classic plugin, and signed macOS packaging |
 | Agent kit | [`noemeo-agent-kit`](https://github.com/ilya-at-noemeo/noemeo-agent-kit) (public) | Product-agnostic driver toolkit: pluggable LLM transport, structured output, token usage, prompt hashing, logging |
 | Photo infrastructure | `noemeo-photo-infra` | Terraform `photo-api`: Lambda chat proxy to models on AWS Bedrock, Cognito-gated activation keys, usage metering, guardrails |
 | Shared platform | `noemeo-infra` | Identity (Cognito), networking, generic GPU inference |
