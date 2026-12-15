@@ -6,7 +6,7 @@ already use. It's local-first: photos, sessions and agent checkpoints stay on
 the user's machine, and the cloud is stateless compute that runs model calls
 and manages accounts.
 
-**Architecture across 11 repositories**
+**Architecture across 13 repositories**
 
 | Layer | Repository | What it holds |
 |---|---|---|
@@ -16,6 +16,8 @@ and manages accounts.
 | Shared platform | `noemeo-infra` | Identity (Cognito), networking, generic GPU inference |
 | IAM | `noemeo-iam` | Least-privilege deploy roles, GitHub Actions OIDC trust, environment separation |
 | Claude Code plugin | [`noemeo-roles`](https://github.com/ilya-at-noemeo/noemeo-roles) (public) | Skills, agents and hooks used across every repo: design review against a decision log, code review, research, IAM review |
+| Way of working | `agent-core` | Domain-neutral Claude Code plugin for any project, code or not: Opus plans and talks to you, a `worker` agent does bounded steps with the skills each brief names, an independent `reviewer` checks every step, and nothing leaves without its gate; one project template (rules, checks, gate, specialists) |
+| PR review | `pr-reviewer` | Self-hosted CodeRabbit replacement in GitHub Actions on a Claude subscription: an independent, read-only review with severity-rated inline comments and approve/request-changes verdicts, and on-request QA that runs the change in a sandbox and tests it like a QA engineer |
 | Foundations | `noemeo-foundation` | Principles and the Noemeo-wide decision log |
 | Research | `noemeo-research` | Controlled studies and their reports, kept out of the product/infra repos: product-AI (image-critique benchmarks) and agent-methodology (whether a brief or role change alters what an agent delivers), with raw data immutable and provenance pinned by reference |
 | Distribution | `marketplace-candidates` | Photo-critique Agent Skill packaged for Claude and Codex marketplaces |
